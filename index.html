@@ -31,6 +31,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@500;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
     @keyframes cameraPanZoom {
       0% { transform: scale(1) translate(0, 0); }
@@ -421,25 +422,102 @@
     .deal-ripple {
       animation: dealRippleExpand 1.9s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
     }
+    .sovereign-triad .liquid-glass-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .sovereign-triad .liquid-glass-card:hover {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border-color: rgba(249, 115, 22, 0.4);
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 25px 60px rgba(249, 115, 22, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .sovereign-triad .active-pillar-connect {
+      border-color: rgba(59, 130, 246, 0.6) !important;
+      box-shadow: 0 15px 45px rgba(59, 130, 246, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+    }
+    .sovereign-triad .active-pillar-collaborate {
+      border-color: rgba(168, 85, 247, 0.6) !important;
+      box-shadow: 0 15px 45px rgba(168, 85, 247, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+    }
+    .sovereign-triad .active-pillar-create {
+      border-color: rgba(249, 115, 22, 0.6) !important;
+      box-shadow: 0 15px 45px rgba(249, 115, 22, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+    }
+    .sovereign-triad .glow-orb-saffron {
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.25) 0%, rgba(249, 115, 22, 0) 70%);
+    }
+    .sovereign-triad .glow-orb-cyan {
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, rgba(59, 130, 246, 0) 70%);
+    }
+    .sovereign-triad .glow-orb-purple {
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, rgba(168, 85, 247, 0) 70%);
+    }
+    @keyframes sovereignTriadPulseTrace {
+      0%, 100% { opacity: 0.3; stroke-dashoffset: 0; }
+      50% { opacity: 0.9; stroke-dashoffset: -30; }
+    }
+    .sovereign-triad .path-tracer {
+      stroke-dasharray: 8 12;
+      animation: sovereignTriadPulseTrace 4s linear infinite;
+    }
+    .sovereign-triad-dial {
+      width: min(460px, 100%);
+      aspect-ratio: 1;
+    }
+    .sovereign-triad-three-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    .sovereign-triad-three-stage canvas:active {
+      cursor: grabbing;
+    }
+    html:not(.dark) .sovereign-triad .liquid-glass-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 245, 249, 0.88) 100%);
+      border-color: rgba(15, 23, 42, 0.14);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    html:not(.dark) .sovereign-triad .liquid-glass-card:hover {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.96) 100%);
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    html:not(.dark) .sovereign-triad .text-white { color: #0f172a; }
+    html:not(.dark) .sovereign-triad .text-slate-100 { color: #1e293b; }
+    html:not(.dark) .sovereign-triad .text-slate-300 { color: #475569; }
+    html:not(.dark) .sovereign-triad .text-slate-400,
+    html:not(.dark) .sovereign-triad .text-slate-500 { color: #64748b; }
+    html:not(.dark) .sovereign-triad .text-blue-300,
+    html:not(.dark) .sovereign-triad .text-blue-400 { color: #1d4ed8; }
+    html:not(.dark) .sovereign-triad .text-purple-300,
+    html:not(.dark) .sovereign-triad .text-purple-400 { color: #7e22ce; }
+    html:not(.dark) .sovereign-triad .text-orange-300,
+    html:not(.dark) .sovereign-triad .text-orange-400 { color: #c2410c; }
+    html:not(.dark) .sovereign-triad .triad-gradient-text {
+      background-image: linear-gradient(to right, #c2410c, #b45309, #047857);
+    }
   </style>
 </head>
 <body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 font-display transition-colors duration-300 antialiased overflow-x-hidden selection:bg-primary selection:text-white">
 <!-- Top Bar with Centered Balanced Nav Group -->
 <header class="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-background-dark/85 border-b border-slate-200/60 dark:border-white/10 transition-colors">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-28 sm:min-h-36 py-2 relative flex flex-wrap items-center justify-between gap-x-3 gap-y-1 xl:flex-nowrap">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-24 sm:min-h-28 py-1 relative flex flex-wrap items-center justify-between gap-x-3 gap-y-1 xl:flex-nowrap">
 <!-- Logo (Left) -->
-<a class="flex items-center space-x-2 sm:space-x-3 py-1 group shrink-0 z-10" href="#">
+<a class="flex items-center py-1 group shrink-0 z-10" href="#">
 <div class="flex items-center justify-center transition-transform group-hover:scale-105 shrink-0">
-<img alt="IIHub Logo" class="w-[clamp(4.5rem,22vw,7.5rem)] xl:w-[180px] h-auto object-contain drop-shadow-lg shrink-0" src="assets/logo-hub.png"/>
-</div>
-<div class="flex flex-col justify-center">
-<span class="font-extrabold text-2xl sm:text-3xl xl:text-4xl tracking-tight bg-gradient-to-r from-slate-950 via-slate-800 to-slate-700 dark:from-white dark:via-slate-100 dark:to-slate-300 bg-clip-text text-transparent leading-none">IIHUB</span>
-<span class="text-[9px] sm:text-xs xl:text-sm tracking-wider text-primary uppercase font-bold mt-1">Indian Innovators Hub</span>
+<img alt="IIHUB — Indian Innovators Hub" class="w-[clamp(8rem,16vw,12rem)] max-h-24 h-auto object-contain drop-shadow-lg shrink-0" src="assets/logo-iihub.png"/>
 </div>
 </a>
+<img alt="" aria-hidden="true" class="absolute top-2 left-1/2 z-20 h-7 w-7 -translate-x-1/2 object-contain pointer-events-none dark:invert" src="assets/pillayar-suli.png"/>
 <!-- Centered and Fixed Navigation Bar Group -->
 <nav class="hidden sm:flex order-3 w-full items-center justify-center xl:order-none xl:w-auto xl:flex-1">
-<div class="flex items-center gap-4 lg:gap-6 xl:gap-8 text-sm font-medium whitespace-nowrap">
+<div class="flex items-center gap-5 sm:gap-6 lg:gap-7 text-sm font-medium whitespace-nowrap">
 <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors" href="#ecosystem">Ecosystem</a>
 <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors" href="#who-its-for">Who it's for</a>
 <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors" href="#how-you-grow">How you grow</a>
@@ -448,7 +526,7 @@
 </nav>
 <!-- Actions (Right) -->
 <div class="ml-auto flex flex-col items-center justify-center gap-1.5 shrink-0 z-10">
-<a class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-amber-600 text-white font-semibold text-sm shadow-lg shadow-orange-500/25 hover:shadow-orange-500/45 hover:scale-[1.03] active:scale-[0.98] transition-all flex items-center gap-1.5" href="#signup">
+<a class="px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-amber-600 text-white font-semibold text-sm shadow-lg shadow-orange-500/25 hover:shadow-orange-500/45 hover:scale-[1.03] active:scale-[0.98] transition-all flex items-center gap-1.5" href="#signup">
 <span>Sign Up</span>
 <span class="material-symbols-outlined text-base">arrow_forward</span>
 </a>
@@ -467,21 +545,20 @@
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 <div class="lg:col-span-6 space-y-8 z-10">
 <div class="space-y-1">
-<h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] font-display text-slate-900 dark:text-white">
-<span class="block text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-white mb-1 font-display">Welcome to</span>
-<span class="text-[#FF9933]">Indian Innovators</span> <span class="text-[#138808]">Hub</span>
+<h1 class="text-[clamp(1.375rem,8vw,2.25rem)] sm:text-5xl lg:text-[clamp(2.5rem,3.8vw,3.375rem)] font-extrabold tracking-tight leading-[1.08] font-display text-slate-900 dark:text-white">
+<span class="block whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-r from-[#FF9933] via-slate-700 to-[#138808] dark:via-white dark:to-[#138808]">Indian Innovators Hub</span>
+<span class="block text-transparent bg-clip-text bg-gradient-to-r from-[#FF9933] via-slate-700 to-[#138808] dark:via-white dark:to-[#138808]">Welcomes You</span>
 </h1>
 </div>
-<p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl font-normal leading-relaxed">
-Where bold ideas meet limitless possibilities. Empowering India's brightest minds to create, collaborate and shape a better tomorrow
+<div class="space-y-2 max-w-xl">
+<h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-800 dark:text-slate-100 leading-snug">Where India’s Next Innovators Get Discovered.</h2>
+<p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-normal leading-relaxed">
+Showcase your projects, get your Raw ideas verified and protected, and connect directly with the mentors, employers, incubator and funders who can take them further.
 </p>
+</div>
 <div class="flex flex-col sm:flex-row items-center gap-4 pt-2">
-<a class="w-full sm:w-48 h-12 px-6 rounded-xl bg-primary text-white font-semibold text-base shadow-xl shadow-primary/30 hover:bg-primary/95 hover:scale-[1.02] active:scale-[0.98] transition-all inline-flex items-center justify-center gap-2" href="#signup">
-<span>Sign Up for Access</span>
-<span class="material-symbols-outlined text-lg">person_add</span>
-</a>
-<a class="w-full sm:w-48 h-12 px-6 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white font-semibold text-base transition-all backdrop-blur-md inline-flex items-center justify-center gap-2" href="#login">
-<span class="material-symbols-outlined text-primary text-xl">verified_user</span>
+<a class="w-full sm:w-48 h-12 px-6 rounded-xl bg-[#000080] text-white font-semibold text-base shadow-xl shadow-blue-950/30 hover:bg-[#000066] hover:scale-[1.02] active:scale-[0.98] transition-all inline-flex items-center justify-center gap-2" href="#login">
+<img alt="" aria-hidden="true" class="h-7 w-7 rounded-full bg-white object-contain p-0.5" src="assets/ashoka-chakra.png"/>
 <span>Enter Hub</span>
 </a>
 </div>
@@ -534,6 +611,98 @@ Where bold ideas meet limitless possibilities. Empowering India's brightest mind
 </div>
 </div>
 </div>
+</section>
+<!-- Sovereign Triad Interactive Section -->
+<section id="sovereign-triad" class="sovereign-triad relative z-10 w-full overflow-hidden bg-slate-50 dark:bg-[#050814] text-slate-900 dark:text-slate-100 border-b border-slate-200/60 dark:border-white/5">
+  <div class="absolute inset-0 pointer-events-none z-0" aria-hidden="true">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] glow-orb-saffron blur-3xl opacity-20 dark:opacity-40"></div>
+    <div class="absolute top-1/4 left-1/3 w-[600px] h-[600px] glow-orb-cyan blur-3xl opacity-20 dark:opacity-35"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] glow-orb-purple blur-3xl opacity-20 dark:opacity-35"></div>
+    <div class="absolute inset-0 opacity-[0.02] dark:opacity-[0.035]" style="background-image: radial-gradient(rgba(100,116,139,0.7) 1px, transparent 1px); background-size: 32px 32px;"></div>
+  </div>
+  <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24">
+    <div class="text-center max-w-3xl mx-auto mb-14 lg:mb-20">
+      <div class="text-base sm:text-lg font-semibold tracking-wider uppercase text-amber-500 dark:text-amber-400">THE INNOVATION CYCLE</div>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+        The <span class="triad-gradient-text text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-emerald-400">3 C’s</span> of Innovation
+      </h2>
+      <p class="mt-4 text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+        Bringing India's brightest minds, breakthrough ideas, and transformative resources together to turn innovation into real-world impact.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-6 relative flex flex-col items-center justify-center">
+        <div class="sovereign-triad-dial relative flex items-center justify-center">
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 500 500" aria-hidden="true">
+            <circle cx="250" cy="250" r="230" fill="none" stroke="rgba(100,116,139,0.18)" stroke-width="1.5" stroke-dasharray="4 8"></circle>
+            <circle cx="250" cy="250" r="190" fill="none" stroke="rgba(249,115,22,0.24)" stroke-width="2" stroke-dasharray="12 18" class="path-tracer"></circle>
+            <circle cx="250" cy="250" r="140" fill="none" stroke="rgba(59,130,246,0.2)" stroke-width="1.5"></circle>
+            <g stroke="rgba(100,116,139,0.3)" stroke-width="1.5">
+              <line x1="250" y1="12" x2="250" y2="24"></line>
+              <line x1="488" y1="250" x2="476" y2="250"></line>
+              <line x1="250" y1="488" x2="250" y2="476"></line>
+              <line x1="12" y1="250" x2="24" y2="250"></line>
+            </g>
+          </svg>
+
+          <div data-triad-stars class="absolute inset-0 pointer-events-none z-0 overflow-hidden opacity-40 dark:opacity-100" aria-hidden="true">
+            <canvas class="w-full h-full"></canvas>
+          </div>
+          <div data-triad-three class="sovereign-triad-three-stage absolute inset-0 z-10"></div>
+
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 flex flex-col gap-5">
+        <div data-triad-pillar="connect" class="liquid-glass-card rounded-2xl p-6 sm:p-7 relative group cursor-pointer transition-all duration-300 active-pillar-connect" role="button" tabindex="0" aria-pressed="true">
+          <div class="absolute top-0 right-0 w-36 h-36 bg-blue-500/10 blur-2xl rounded-full pointer-events-none"></div>
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-700 dark:text-blue-400 flex-shrink-0 group-hover:bg-blue-500/20 transition-colors shadow-inner" aria-hidden="true">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-wide flex items-center gap-2 group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors">CONNECT</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">Connecting emerging innovators, research institutions, industry leaders, experienced mentors, and investors to build meaningful partnerships.</p>
+            </div>
+          </div>
+        </div>
+
+        <div data-triad-pillar="collaborate" class="liquid-glass-card rounded-2xl p-6 sm:p-7 relative group cursor-pointer transition-all duration-300" role="button" tabindex="0" aria-pressed="false">
+          <div class="absolute top-0 right-0 w-36 h-36 bg-purple-500/10 blur-2xl rounded-full pointer-events-none"></div>
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-700 dark:text-purple-400 flex-shrink-0 group-hover:bg-purple-500/20 transition-colors shadow-inner" aria-hidden="true">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-wide flex items-center gap-2 group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors">COLLABORATE</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">Uniting diverse expertise, research capabilities, and resources to develop solutions for complex challenges and accelerate innovation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div data-triad-pillar="create" class="liquid-glass-card rounded-2xl p-6 sm:p-7 relative group cursor-pointer transition-all duration-300" role="button" tabindex="0" aria-pressed="false">
+          <div class="absolute top-0 right-0 w-36 h-36 bg-orange-500/10 blur-2xl rounded-full pointer-events-none"></div>
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-600 dark:text-orange-400 flex-shrink-0 group-hover:bg-orange-500/20 transition-colors shadow-inner" aria-hidden="true">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-wide flex items-center gap-2 group-hover:text-orange-700 dark:group-hover:text-orange-300 transition-colors">CREATE</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">Supporting innovators in developing prototypes, advancing technologies, and scaling breakthrough solutions into market-ready outcomes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
 </section>
 <!-- Architectural Pillars Orbit Section -->
 <section class="relative py-28 lg:py-36 bg-slate-50/50 dark:bg-slate-950/40 border-b border-slate-200/60 dark:border-white/5 overflow-hidden" id="ecosystem">
@@ -890,13 +1059,13 @@ From research and entrepreneurship to funding and industry collaboration, find t
 <!-- Typewriter Title Heading -->
 <div class="min-h-[72px] sm:min-h-[84px] flex items-center">
 <h3 class="text-3xl sm:text-4xl lg:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
-<span id="typewriterTitle">Researchers &amp; Academics</span>
+<span id="typewriterTitle">Research &amp; Discovery</span>
 </h3>
 </div>
 <!-- Typewriter Subtitle / Explanation -->
 <div class="min-h-[80px] sm:min-h-[90px]">
 <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
-<span id="typewriterSubtitle">Publish datasets securely, safeguard early discoveries, and access national supercomputing clusters directly.</span>
+<span id="typewriterSubtitle">Advance groundbreaking research, access shared knowledge and advanced computing resources, and transform scientific discoveries into meaningful impact.</span>
 </p>
 </div>
 </div>
@@ -1419,32 +1588,32 @@ document.addEventListener('DOMContentLoaded', () => {
       const archetypes = [
         {
           id: 'researchers',
-          title: 'Researchers & Academics',
-          subtitle: 'Publish datasets securely, safeguard early discoveries, and access national supercomputing clusters directly.',
+          title: 'Research & Discovery',
+          subtitle: 'Advance groundbreaking research, access shared knowledge and advanced computing resources, and transform scientific discoveries into meaningful impact.',
           themeColor: '#F59E0B',
           glowGradient: 'radial-gradient(circle, rgba(245,158,11,0.28) 0%, transparent 70%)',
           ambientColor: 'rgba(245, 158, 11, 0.12)',
         },
         {
           id: 'startups',
-          title: 'Startups & Spin-outs',
-          subtitle: 'Direct access to government sandbox pilots, defense and energy procurements, and vetted senior advisors.',
+          title: 'Startups & Entrepreneurs',
+          subtitle: 'Turn innovative ideas into scalable ventures through expert mentorship, industry connections, technology support, and growth opportunities.',
           themeColor: '#FF671F',
           glowGradient: 'radial-gradient(circle, rgba(255,103,31,0.32) 0%, transparent 70%)',
           ambientColor: 'rgba(255, 103, 31, 0.15)',
         },
         {
           id: 'funders',
-          title: 'Funders & Angel Networks',
-          subtitle: 'Deploy risk-managed capital with transparent milestones verified directly on institutional chains.',
+          title: 'Investors & Funding Partners',
+          subtitle: 'Discover promising ventures, connect with emerging innovators, and support transformative ideas through strategic investments and funding partnerships.',
           themeColor: '#0EA5E9',
           glowGradient: 'radial-gradient(circle, rgba(14,165,233,0.3) 0%, transparent 70%)',
           ambientColor: 'rgba(14, 165, 233, 0.12)',
         },
         {
           id: 'enterprises',
-          title: 'Enterprises & Consortia',
-          subtitle: 'Acquire or license validated domestic IP, commission sponsored research, and source senior scientific leaders.',
+          title: 'Industry & Enterprises',
+          subtitle: 'Connect with research talent, access emerging technologies, establish strategic partnerships, and accelerate industry-led innovation.',
           themeColor: '#6366F1',
           glowGradient: 'radial-gradient(circle, rgba(99,102,241,0.32) 0%, transparent 70%)',
           ambientColor: 'rgba(99, 102, 241, 0.14)',
@@ -1609,6 +1778,393 @@ document.addEventListener('DOMContentLoaded', () => {
       console.error('Archetype showcase init error:', err);
     }
   })();
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const section = document.getElementById('sovereign-triad');
+  if (!section) return;
+
+  const THREE = window.THREE;
+  const threeStage = section.querySelector('[data-triad-three]');
+  const starsCanvas = section.querySelector('[data-triad-stars] canvas');
+  if (!THREE || !threeStage || !starsCanvas) {
+    console.error('Sovereign Triad could not initialize: Three.js or a required canvas is unavailable.');
+    return;
+  }
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  } catch (error) {
+    console.error('Sovereign Triad WebGL initialization failed:', error);
+    return;
+  }
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
+  camera.position.set(0, 0, 9.5);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.domElement.setAttribute('aria-label', 'Interactive 3D letter C; drag to rotate');
+  threeStage.appendChild(renderer.domElement);
+
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+  const keyLight = new THREE.DirectionalLight(0xf97316, 2.5);
+  keyLight.position.set(5, 5, 6);
+  const blueLight = new THREE.PointLight(0x3b82f6, 3, 20);
+  blueLight.position.set(3, 4, 3);
+  const purpleLight = new THREE.PointLight(0xa855f7, 2.5, 20);
+  purpleLight.position.set(-4, 0, 3);
+  const orangeLight = new THREE.PointLight(0xf97316, 3, 20);
+  orangeLight.position.set(3, -4, 3);
+  const rimLight = new THREE.DirectionalLight(0xffffff, 1.2);
+  rimLight.position.set(-5, -5, -4);
+  scene.add(ambientLight, keyLight, blueLight, purpleLight, orangeLight, rimLight);
+
+  const outerRadius = 3.2;
+  const innerRadius = 2.0;
+  const startAngle = 0.85;
+  const endAngle = Math.PI * 2 - 0.85;
+  const cShape = new THREE.Shape();
+  cShape.absarc(0, 0, outerRadius, startAngle, endAngle, false);
+  cShape.lineTo(Math.cos(endAngle) * innerRadius, Math.sin(endAngle) * innerRadius);
+  cShape.absarc(0, 0, innerRadius, endAngle, startAngle, true);
+  cShape.lineTo(Math.cos(startAngle) * outerRadius, Math.sin(startAngle) * outerRadius);
+
+  const cGeometry = new THREE.ExtrudeGeometry(cShape, {
+    steps: 2,
+    depth: 0.9,
+    bevelEnabled: true,
+    bevelThickness: 0.22,
+    bevelSize: 0.18,
+    bevelOffset: 0,
+    bevelSegments: 8
+  });
+  cGeometry.center();
+  const cMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0x1e293b,
+    emissive: 0x0a101f,
+    metalness: 0.15,
+    roughness: 0.22,
+    transmission: 0.65,
+    ior: 1.52,
+    clearcoat: 1,
+    clearcoatRoughness: 0.1,
+    reflectivity: 0.9,
+    transparent: true,
+    opacity: 0.95
+  });
+  const mainGroup = new THREE.Group();
+  mainGroup.add(new THREE.Mesh(cGeometry, cMaterial));
+  scene.add(mainGroup);
+
+  const nodeGeometry = new THREE.SphereGeometry(0.24, 32, 32);
+  const blueMaterial = new THREE.MeshStandardMaterial({
+    color: 0x60a5fa,
+    emissive: 0x3b82f6,
+    emissiveIntensity: 1.2,
+    roughness: 0.2
+  });
+  const purpleMaterial = new THREE.MeshStandardMaterial({
+    color: 0xc084fc,
+    emissive: 0xa855f7,
+    emissiveIntensity: 1.2,
+    roughness: 0.2
+  });
+  const orangeMaterial = new THREE.MeshStandardMaterial({
+    color: 0xfb923c,
+    emissive: 0xf97316,
+    emissiveIntensity: 1.2,
+    roughness: 0.2
+  });
+  const nodeConnect = new THREE.Mesh(nodeGeometry, blueMaterial);
+  nodeConnect.position.set(Math.cos(startAngle + 0.1) * 2.6, Math.sin(startAngle + 0.1) * 2.6, 0.6);
+  const nodeCollaborate = new THREE.Mesh(nodeGeometry, purpleMaterial);
+  nodeCollaborate.position.set(-2.6, 0, 0.6);
+  const nodeCreate = new THREE.Mesh(nodeGeometry, orangeMaterial);
+  nodeCreate.position.set(Math.cos(endAngle - 0.1) * 2.6, Math.sin(endAngle - 0.1) * 2.6, 0.6);
+  mainGroup.add(nodeConnect, nodeCollaborate, nodeCreate);
+
+  const dustCount = 180;
+  const dustPositions = new Float32Array(dustCount * 3);
+  for (let i = 0; i < dustCount; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const radius = 2.4 + (Math.random() - 0.5) * 2.2;
+    dustPositions[i * 3] = Math.cos(theta) * radius;
+    dustPositions[i * 3 + 1] = Math.sin(theta) * radius;
+    dustPositions[i * 3 + 2] = (Math.random() - 0.5) * 1.5;
+  }
+  const dustGeometry = new THREE.BufferGeometry();
+  dustGeometry.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+  const dustMaterial = new THREE.PointsMaterial({
+    color: 0xf97316,
+    size: 0.04,
+    transparent: true,
+    opacity: 0.6
+  });
+  const dustCloud = new THREE.Points(dustGeometry, dustMaterial);
+  mainGroup.add(dustCloud);
+
+  const starContext = starsCanvas.getContext('2d');
+  if (!starContext) {
+    console.error('Sovereign Triad starfield could not initialize its 2D canvas.');
+  }
+  const stars = [];
+  let starWidth = 0;
+  let starHeight = 0;
+  let starPixelRatio = 1;
+  let isDragging = false;
+  let activePointerId = null;
+  let previousPointer = { x: 0, y: 0 };
+  let targetRotationY = 0.25;
+  let targetRotationX = 0.15;
+  let frameId = 0;
+  let isVisible = false;
+  let disposed = false;
+  let resizeObserver = null;
+  let intersectionObserver = null;
+  let themeObserver = null;
+  const clock = new THREE.Clock();
+
+  function syncTriadTheme() {
+    const isDark = document.documentElement.classList.contains('dark');
+    cMaterial.color.setHex(0x1e293b);
+    cMaterial.emissive.setHex(isDark ? 0x0a101f : 0x0f172a);
+    cMaterial.transmission = isDark ? 0.65 : 0.05;
+    cMaterial.roughness = isDark ? 0.22 : 0.3;
+    cMaterial.opacity = isDark ? 0.95 : 1;
+    cMaterial.needsUpdate = true;
+    renderer.render(scene, camera);
+  }
+
+  function resize() {
+    const rect = threeStage.getBoundingClientRect();
+    const width = Math.max(1, Math.round(rect.width));
+    const height = Math.max(1, Math.round(rect.height));
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height, false);
+
+    const starRect = starsCanvas.getBoundingClientRect();
+    starPixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    starWidth = Math.max(1, starRect.width);
+    starHeight = Math.max(1, starRect.height);
+    starsCanvas.width = Math.round(starWidth * starPixelRatio);
+    starsCanvas.height = Math.round(starHeight * starPixelRatio);
+    if (starContext) {
+      starContext.setTransform(starPixelRatio, 0, 0, starPixelRatio, 0, 0);
+    }
+
+    stars.length = 0;
+    for (let i = 0; i < 85; i++) {
+      stars.push({
+        x: Math.random() * starWidth,
+        y: Math.random() * starHeight,
+        radius: Math.random() * 1.3 + 0.3,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        alpha: Math.random() * 0.8 + 0.2,
+        pulseSpeed: Math.random() * 0.02 + 0.005,
+        pulseOffset: Math.random() * Math.PI * 2,
+        color: Math.random() > 0.6 ? '249,115,22' : Math.random() > 0.5 ? '59,130,246' : '255,255,255'
+      });
+    }
+    renderer.render(scene, camera);
+  }
+
+  function drawStars(now) {
+    if (!starContext) return;
+    starContext.clearRect(0, 0, starWidth, starHeight);
+    for (const star of stars) {
+      star.x += star.vx;
+      star.y += star.vy;
+      if (star.x < 0) star.x = starWidth;
+      if (star.x > starWidth) star.x = 0;
+      if (star.y < 0) star.y = starHeight;
+      if (star.y > starHeight) star.y = 0;
+      const alpha = Math.max(0.15, star.alpha * (0.5 + 0.5 * Math.sin(now * 0.002 * star.pulseSpeed * 30 + star.pulseOffset)));
+      starContext.beginPath();
+      starContext.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+      starContext.fillStyle = `rgba(${star.color},${alpha})`;
+      starContext.shadowBlur = star.radius > 1 ? 6 : 2;
+      starContext.shadowColor = `rgba(${star.color},0.8)`;
+      starContext.fill();
+    }
+    starContext.shadowBlur = 0;
+  }
+
+  function animate(now) {
+    if (disposed || !isVisible) {
+      frameId = 0;
+      return;
+    }
+    frameId = window.requestAnimationFrame(animate);
+    const elapsedTime = clock.getElapsedTime();
+    mainGroup.rotation.y += (targetRotationY - mainGroup.rotation.y) * 0.06;
+    mainGroup.rotation.x += (targetRotationX - mainGroup.rotation.x) * 0.06;
+    mainGroup.position.y = Math.sin(elapsedTime * 1.5) * 0.12;
+    const pulse = 1 + Math.sin(elapsedTime * 3) * 0.3;
+    nodeConnect.scale.setScalar(pulse);
+    nodeCollaborate.scale.setScalar(pulse);
+    nodeCreate.scale.setScalar(pulse);
+    dustCloud.rotation.z = elapsedTime * 0.12;
+    renderer.render(scene, camera);
+    drawStars(now);
+  }
+
+  function setVisible(visible) {
+    isVisible = visible;
+    if (isVisible && !frameId && !disposed) {
+      clock.start();
+      frameId = window.requestAnimationFrame(animate);
+      section.dataset.animationState = 'running';
+    } else if (!isVisible && frameId) {
+      window.cancelAnimationFrame(frameId);
+      frameId = 0;
+      section.dataset.animationState = 'paused';
+    }
+  }
+
+  function updateRotationState() {
+    section.dataset.rotationX = targetRotationX.toFixed(3);
+    section.dataset.rotationY = targetRotationY.toFixed(3);
+  }
+
+  function handlePointerDown(event) {
+    if (event.button !== undefined && event.button !== 0) return;
+    isDragging = true;
+    activePointerId = event.pointerId;
+    previousPointer = { x: event.clientX, y: event.clientY };
+    if (event.cancelable) event.preventDefault();
+  }
+
+  function handlePointerMove(event) {
+    const rect = renderer.domElement.getBoundingClientRect();
+    if (isDragging && event.pointerId === activePointerId) {
+      const deltaX = event.clientX - previousPointer.x;
+      const deltaY = event.clientY - previousPointer.y;
+      const sensitivity = event.pointerType === 'touch' ? 0.015 : 0.012;
+      targetRotationY += deltaX * sensitivity;
+      targetRotationX += deltaY * sensitivity;
+      previousPointer = { x: event.clientX, y: event.clientY };
+      updateRotationState();
+    } else if (!isDragging && event.pointerType === 'mouse') {
+      const normX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      const normY = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
+      if (Math.abs(normX) <= 1.5 && Math.abs(normY) <= 1.5) {
+        targetRotationY = normX * 0.45;
+        targetRotationX = -normY * 0.35;
+      }
+    }
+  }
+
+  function handlePointerEnd(event) {
+    if (activePointerId !== null && event.pointerId !== activePointerId) return;
+    isDragging = false;
+    activePointerId = null;
+  }
+
+  function activatePillar(name) {
+    if (!['connect', 'collaborate', 'create'].includes(name)) return;
+    section.querySelectorAll('[data-triad-pillar]').forEach(card => {
+      const isActive = card.dataset.triadPillar === name;
+      card.classList.remove('active-pillar-connect', 'active-pillar-collaborate', 'active-pillar-create');
+      card.setAttribute('aria-pressed', String(isActive));
+      if (isActive) card.classList.add(`active-pillar-${name}`);
+    });
+    section.dataset.activePillar = name;
+
+    if (name === 'connect') {
+      targetRotationX = 0.35;
+      targetRotationY = -0.4;
+      blueMaterial.emissiveIntensity = 2.5;
+      purpleMaterial.emissiveIntensity = 0.8;
+      orangeMaterial.emissiveIntensity = 0.8;
+    } else if (name === 'collaborate') {
+      targetRotationX = 0;
+      targetRotationY = 0.5;
+      blueMaterial.emissiveIntensity = 0.8;
+      purpleMaterial.emissiveIntensity = 2.5;
+      orangeMaterial.emissiveIntensity = 0.8;
+    } else {
+      targetRotationX = -0.35;
+      targetRotationY = -0.4;
+      blueMaterial.emissiveIntensity = 0.8;
+      purpleMaterial.emissiveIntensity = 0.8;
+      orangeMaterial.emissiveIntensity = 2.5;
+    }
+    updateRotationState();
+  }
+
+  function handleCardClick(event) {
+    const card = event.target.closest('[data-triad-pillar]');
+    if (card && section.contains(card)) activatePillar(card.dataset.triadPillar);
+  }
+
+  function handleCardKeydown(event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const card = event.target.closest('[data-triad-pillar]');
+    if (!card || !section.contains(card)) return;
+    event.preventDefault();
+    activatePillar(card.dataset.triadPillar);
+  }
+
+  function cleanup() {
+    if (disposed) return;
+    disposed = true;
+    if (frameId) window.cancelAnimationFrame(frameId);
+    resizeObserver?.disconnect();
+    intersectionObserver?.disconnect();
+    themeObserver?.disconnect();
+    renderer.domElement.removeEventListener('pointerdown', handlePointerDown);
+    window.removeEventListener('pointermove', handlePointerMove);
+    window.removeEventListener('pointerup', handlePointerEnd);
+    window.removeEventListener('pointercancel', handlePointerEnd);
+    window.removeEventListener('resize', resize);
+    section.removeEventListener('click', handleCardClick);
+    section.removeEventListener('keydown', handleCardKeydown);
+    window.removeEventListener('pagehide', cleanup);
+    cGeometry.dispose();
+    cMaterial.dispose();
+    nodeGeometry.dispose();
+    blueMaterial.dispose();
+    purpleMaterial.dispose();
+    orangeMaterial.dispose();
+    dustGeometry.dispose();
+    dustMaterial.dispose();
+    renderer.dispose();
+    renderer.domElement.remove();
+    section.dataset.animationState = 'disposed';
+  }
+
+  renderer.domElement.addEventListener('pointerdown', handlePointerDown);
+  window.addEventListener('pointermove', handlePointerMove);
+  window.addEventListener('pointerup', handlePointerEnd);
+  window.addEventListener('pointercancel', handlePointerEnd);
+  window.addEventListener('resize', resize);
+  section.addEventListener('click', handleCardClick);
+  section.addEventListener('keydown', handleCardKeydown);
+  window.addEventListener('pagehide', cleanup, { once: true });
+  resize();
+  section.dataset.triadReady = 'true';
+  section.dataset.activePillar = 'connect';
+  updateRotationState();
+
+  if ('ResizeObserver' in window) {
+    resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(threeStage);
+  }
+  themeObserver = new MutationObserver(syncTriadTheme);
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  syncTriadTheme();
+  if ('IntersectionObserver' in window) {
+    intersectionObserver = new IntersectionObserver(entries => {
+      setVisible(entries.some(entry => entry.isIntersecting));
+    }, { threshold: 0.05 });
+    intersectionObserver.observe(section);
+  } else {
+    setVisible(true);
+  }
 });
 </script>
 </body></html>
